@@ -1,0 +1,25 @@
+name: Veil Windows
+on:
+  push:
+    branches: [main]
+    paths: ['Veil/build.ps1', 'Veil/*.cs', 'Veil/Veil.xaml', 'Veil/Setup.nsi', '.github/workflows/veil.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[veil-build]')
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: ./Veil/build.ps1
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Veil-Windows
+          path: Veil/out/
+          if-no-files-found: error
+          retention-days: 7
