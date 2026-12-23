@@ -1,0 +1,63 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Veil  •  Планер" Width="1030" Height="810" MinWidth="730" MinHeight="590" WindowStartupLocation="CenterScreen" Background="#F6F7FF" FontFamily="Segoe UI" FontSize="16" Foreground="#171B40" Language="ru-RU">
+<Window.Resources>
+<Style TargetType="Button">
+<Setter Property="Background" Value="White"/><Setter Property="Foreground" Value="#27294B"/><Setter Property="Padding" Value="16,10"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontWeight" Value="SemiBold"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+<Border x:Name="box" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" CornerRadius="12"><ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/></Border>
+<ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="Opacity" Value=".79"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="box" Property="Opacity" Value=".6"/></Trigger></ControlTemplate.Triggers>
+</ControlTemplate></Setter.Value></Setter></Style>
+<Style x:Key="primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="#5936F1"/><Setter Property="Foreground" Value="White"/></Style>
+</Window.Resources>
+<Grid>
+<Grid Name="Dashboard" Margin="34,17,34,20" MaxWidth="1130">
+<Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+<DockPanel Margin="0,0,0,16">
+<StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
+<Path Fill="#5936F1" Data="M0 0L10 5 17 22 24 5 34 0 17 34Z M17 0L21 6 17 15 13 6Z"/>
+<TextBlock Text="VEIL" FontWeight="Bold" FontSize="25" Margin="10,0,0,0"/></StackPanel>
+<StackPanel Orientation="Horizontal" HorizontalAlignment="Right"><Button Name="Plan" Content="Мой день"/><Button Name="All" Content="Все задачи" Margin="8,0"/><Button Name="History" Content="История"/></StackPanel>
+</DockPanel>
+<Border Grid.Row="1" CornerRadius="22" Height="188">
+<Border.Background><DrawingBrush Stretch="Fill"><DrawingBrush.Drawing><DrawingGroup>
+<GeometryDrawing Geometry="M0,0 H960 V200 H0Z"><GeometryDrawing.Brush><LinearGradientBrush StartPoint="0,0" EndPoint="1,0.4"><GradientStop Color="#3716B5" Offset="0"/><GradientStop Color="#6540FA" Offset=".43"/><GradientStop Color="#DB75FC" Offset=".76"/><GradientStop Color="#FFBA82" Offset="1"/></LinearGradientBrush></GeometryDrawing.Brush></GeometryDrawing>
+<GeometryDrawing Brush="#37FFEFAC"><GeometryDrawing.Geometry><EllipseGeometry Center="752,97" RadiusX="96" RadiusY="96"/></GeometryDrawing.Geometry></GeometryDrawing>
+<GeometryDrawing Brush="#FFF3B0"><GeometryDrawing.Geometry><EllipseGeometry Center="752,97" RadiusX="74" RadiusY="74"/></GeometryDrawing.Geometry></GeometryDrawing>
+<GeometryDrawing Brush="#A6FFFFFF" Geometry="M480 36L615 30 583 36Z M794 71L958 59 901 70Z M564 88L732 78 667 88Z M500 12L502 20 510 22 502 24 500 32 498 24 490 22 498 20Z M907 23L909 29 915 31 909 33 907 39 905 33 899 31 905 29Z"/>
+<GeometryDrawing Brush="#A459E7" Geometry="M340 200L546 104 567 111 655 53 714 113 769 138 891 66 960 105V200Z"/>
+<GeometryDrawing Brush="#FFD5DD" Geometry="M655 53L621 103 647 84 633 117 677 95 714 113Z M891 66L840 114 878 97 868 115 919 82Z"/>
+<GeometryDrawing Brush="#6341DC" Geometry="M255 200L433 145 502 78 600 165 697 118 760 156 832 120 859 127 960 51V200Z"/>
+<GeometryDrawing Brush="#37269E" Geometry="M330 200L470 152 502 160 547 141 662 188 837 165 899 112 960 85V200Z"/>
+<GeometryDrawing Brush="#181755" Geometry="M480 200L602 176 642 179 704 152 743 147 788 145 816 159 829 182 913 137 960 122V200Z"/>
+<GeometryDrawing Brush="#FF9A75" Geometry="M642 179L704 152 743 147 788 145 756 151 729 153 716 160 695 161Z"/>
+<GeometryDrawing Brush="#24174D" Geometry="M741 151L752 119 738 133 746 95 751 82 759 77 755 69 756 60 761 54 772 56 776 65 772 77 781 82 789 106 802 134 784 110 778 100 788 135 778 130 780 148 772 148 764 120 751 151Z"/>
+<GeometryDrawing Brush="#FF465D" Geometry="M778 79Q748 70 725 84Q704 97 669 83Q697 107 718 95L703 108Q739 100 750 88L769 86Z"/>
+<GeometryDrawing Brush="#FFF5DE" Geometry="M784 103L811 142 789 102Z M777 101L793 95 794 98 778 104Z"/>
+</DrawingGroup></DrawingBrush.Drawing></DrawingBrush></Border.Background>
+<Grid Margin="30,16"><Grid.ColumnDefinitions><ColumnDefinition Width="48*"/><ColumnDefinition Width="52*"/></Grid.ColumnDefinitions>
+<StackPanel VerticalAlignment="Center" TextElement.Foreground="White">
+<TextBlock Name="Rank" FontSize="16" Foreground="#FFF4AE" FontWeight="Bold"/>
+<TextBlock Name="Level" FontSize="38" FontWeight="Bold" Margin="0,0,0,8"/>
+<Border Height="10" CornerRadius="5" Background="#55FFFFFF"><Grid Name="Track"><Border Name="Fill" CornerRadius="5" Background="#80FFDF" HorizontalAlignment="Left"/></Grid></Border>
+<TextBlock Name="Score" FontSize="15" Margin="0,9,0,0"/>
+</StackPanel></Grid></Border>
+<DockPanel Grid.Row="2" Margin="0,19,0,13">
+<Button Name="Add" DockPanel.Dock="Right" Style="{StaticResource primary}" Content="＋  Задача"/>
+<StackPanel Orientation="Horizontal" DockPanel.Dock="Right" Margin="0,0,12,0" Name="Arrows"><Button Name="Prev" Content="‹" FontSize="21" Padding="13,4" ToolTip="На неделю назад"/><Button Name="Today" Content="Сегодня" Margin="5,0"/><Button Name="Next" Content="›" FontSize="21" Padding="13,4" ToolTip="На неделю вперёд"/></StackPanel>
+<TextBlock Name="Heading" FontWeight="Bold" FontSize="23" VerticalAlignment="Center"/>
+</DockPanel>
+<UniformGrid Grid.Row="3" Rows="1" Columns="7" Name="Week" Margin="-3,0"/>
+<TextBlock Grid.Row="4" Name="Info" Foreground="#544D84" Margin="2,12,0,10" FontSize="15"/>
+<ScrollViewer Grid.Row="5" VerticalScrollBarVisibility="Auto"><StackPanel Name="Rows"/></ScrollViewer>
+</Grid>
+<Grid Name="Overlay" Background="#99202150" Visibility="Collapsed">
+<Border Background="White" Width="430" Padding="26" CornerRadius="20" VerticalAlignment="Center">
+<StackPanel>
+<DockPanel><Button DockPanel.Dock="Right" Name="Cancel" Content="✕" Padding="10,5"/><TextBlock Name="FormTitle" FontSize="23" FontWeight="Bold"/></DockPanel>
+<TextBlock Text="Что сделать?" Margin="0,17,0,6"/><TextBox Name="TaskName" MaxLength="150" Padding="9" BorderBrush="#B9B8DF"/>
+<TextBlock Text="Дата" Margin="0,14,0,6"/><DatePicker Name="Due" Padding="5"/>
+<TextBlock Text="Сложность" Margin="0,14,0,6"/><ComboBox Name="Points" Padding="9"><ComboBoxItem>Лёгкая · 10 XP</ComboBoxItem><ComboBoxItem>Средняя · 25 XP</ComboBoxItem><ComboBoxItem>Сложная · 50 XP</ComboBoxItem></ComboBox>
+<TextBlock Name="Hint" Foreground="#A73156" TextWrapping="Wrap" Margin="0,9"/>
+<Button Name="Save" Style="{StaticResource primary}" Content="Сохранить" IsDefault="True"/><Button Name="Delete" Content="Удалить задачу" Foreground="#C2254E" Margin="0,5,0,0"/>
+</StackPanel></Border></Grid>
+<Border Name="Toast" IsHitTestVisible="False" Background="#242054" CornerRadius="17" VerticalAlignment="Bottom" HorizontalAlignment="Center" Padding="22,13" Margin="0,0,0,20" Visibility="Collapsed"><TextBlock Name="Message" FontWeight="Bold" Foreground="White"/></Border>
+</Grid></Window>
